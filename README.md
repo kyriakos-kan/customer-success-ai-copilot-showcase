@@ -4,7 +4,7 @@
 
 > This repository is a showcase of the architecture and design decisions. The full source code is private. All data is synthetic. **A live walkthrough is available on request.**
 
-![Overview page listing the top accounts by revenue at risk](screenshots/01-at-risk-accounts.png)
+![Overview page listing the top accounts by revenue at risk](01-at-risk-accounts.png)
 
 ## The problem
 
@@ -27,13 +27,13 @@ The copilot turns those signals into a short, explained list of accounts to act 
 
 Each flagged account shows its warning signs, the SHAP contribution of each risk factor, a recommended action and a draft message.
 
-![Account page with warning signs, SHAP risk factors, recommended action and draft](screenshots/02-shap-explanation.png)
+![Account page with warning signs, SHAP risk factors, recommended action and draft](02-shap-explanation.png)
 
 ### 2. A person decides
 
 The reviewer can edit the draft, then approve it, send it back or reject it. A reason is required for anything that is not approved.
 
-![Review queue with an editable draft and Approve, Needs edit and Reject buttons](screenshots/03-human-review.png)
+![Review queue with an editable draft and Approve, Needs edit and Reject buttons](03-human-review.png)
 
 ## Architecture
 
@@ -75,11 +75,11 @@ flowchart TD
 
 The churn model on its own, measured on held-out accounts:
 
-![ROC-AUC 0.72, precision 52%, recall 40%, base churn rate 25%](screenshots/04-model-quality.png)
+![ROC-AUC 0.72, precision 52%, recall 40%, base churn rate 25%](04-model-quality.png)
 
 The full pipeline first requires at least two warning signs, then applies the model. On 500 held-out accounts:
 
-![Share of accounts that churned: high risk 65%, medium 18%, low 19%, not flagged 22%](screenshots/05-flag-accuracy.png)
+![Share of accounts that churned: high risk 65%, medium 18%, low 19%, not flagged 22%](05-flag-accuracy.png)
 
 | | Model only | Full pipeline |
 |---|---|---|
